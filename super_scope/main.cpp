@@ -1,7 +1,11 @@
+
 #include <iostream>
 #include <Windows.h>
 #include <Magnification.h> // Библиотека для работы с масштабом
 #pragma comment(lib, "Magnification.lib") // Путь к библиотеке
+
+#include "config.h"
+
 
 using namespace std;
 
@@ -46,7 +50,7 @@ int main()
             scope_on = !scope_on; 
             
         }
-
+        cout << config.zoom1_5x << endl;
         // Смена режимов прицеливания
         if      (GetAsyncKeyState(VK_F5)) { zoom = 1.5f; cout << "zoom = 1.5\n";}
         else if (GetAsyncKeyState(VK_F6)) { zoom = 2.0f; cout << "zoom = 2.0\n";}

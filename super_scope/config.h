@@ -3,7 +3,6 @@
 #include <vector>
 #include "json.hpp"
 
-using json = nlohmann::json;
 
 struct HotKey
 {
@@ -21,5 +20,4 @@ public:
 	float zoom2_0x;
 	float zoom3_0x;
 	float zoom4_0x;
-
 };

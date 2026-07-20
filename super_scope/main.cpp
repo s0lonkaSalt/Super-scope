@@ -9,9 +9,26 @@
 
 using namespace std;
 
+int main() {
+    // Установка русской локали
+    setlocale(LC_ALL, "Russian");
+    // Чтобы консоль поддерживала UTF-8
+    SetConsoleCP(65001);
+    SetConsoleOutputCP(65001);
 
+	Config config;
 
-int main()
+	config.Load("config.json");
+	if (!config.Load("config.json")) {
+		cout << "Не удалось загрузить конфигурационный файл!" << endl;
+		return 1;
+	}
+    cout << "config.zoom2_0x: " << config.zoom2_0x << endl;
+
+	return 0;
+}
+
+int main1()
 {
     // Установка русской локали
     setlocale(LC_ALL, "Russian");
@@ -50,7 +67,7 @@ int main()
             scope_on = !scope_on; 
             
         }
-        cout << config.zoom1_5x << endl;
+
         // Смена режимов прицеливания
         if      (GetAsyncKeyState(VK_F5)) { zoom = 1.5f; cout << "zoom = 1.5\n";}
         else if (GetAsyncKeyState(VK_F6)) { zoom = 2.0f; cout << "zoom = 2.0\n";}

@@ -24,6 +24,9 @@ int main() {
 		return 1;
 	}
     cout << "config.zoom2_0x: " << config.zoom2_0x << endl;
+	config.zoom2_0x = 2.5f; // Пример изменения значения
+    config.Hexit = 33;
+	config.Save("config.json"); // Сохраняем изменения обратно в файл
 
 	return 0;
 }

@@ -20,4 +20,12 @@ public:
 	float zoom2_0x;
 	float zoom3_0x;
 	float zoom4_0x;
+
+	HotKey Htoggle;
+	HotKey Hzoom1_5x;
+	HotKey Hzoom2_0x;
+	HotKey Hzoom3_0x;
+	HotKey Hzoom4_0x;
+	HotKey Hexit;
+
 };

@@ -18,14 +18,13 @@ int main() {
 
 	Config config;
 
-	config.Load("config.json");
 	if (!config.Load("config.json")) {
 		cout << "Не удалось загрузить конфигурационный файл!" << endl;
 		return 1;
 	}
     cout << "config.zoom2_0x: " << config.zoom2_0x << endl;
 	config.zoom2_0x = 2.5f; // Пример изменения значения
-    config.Hexit = 33;
+    config.Hexit.keys.push_back(33);
 	config.Save("config.json"); // Сохраняем изменения обратно в файл
 
 	return 0;

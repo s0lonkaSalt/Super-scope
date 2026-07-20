@@ -59,5 +59,7 @@ bool Config::Save(const std::string& path)
 		return false;
 	}
 
+	file << j.dump(4);
+
 	return true;
 }

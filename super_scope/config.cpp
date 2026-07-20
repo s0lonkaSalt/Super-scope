@@ -25,6 +25,7 @@ bool Config::Load(const std::string& path)
 	zoom4_0x = j[zoom]["4_0x"].get<float>();
 
 	Htoggle.keys = j[hotkeys]["toggle"].get<std::vector<int>>();
+	Huse.keys = j[hotkeys]["use"].get<std::vector<int>>();
 	Hzoom1_5x.keys = j[hotkeys]["zoom1_5"].get<std::vector<int>>();
 	Hzoom2_0x.keys = j[hotkeys]["zoom2_0"].get<std::vector<int>>();
 	Hzoom3_0x.keys = j[hotkeys]["zoom3_0"].get<std::vector<int>>();
@@ -48,6 +49,7 @@ bool Config::Save(const std::string& path)
 	j[zoom]["4_0x"] = zoom4_0x;
 
 	j[hotkeys]["toggle"] = Htoggle.keys;
+	j[hotkeys]["use"] = Huse.keys;
 	j[hotkeys]["zoom1_5"] = Hzoom1_5x.keys;
 	j[hotkeys]["zoom2_0"] = Hzoom2_0x.keys;
 	j[hotkeys]["zoom3_0"] = Hzoom3_0x.keys;

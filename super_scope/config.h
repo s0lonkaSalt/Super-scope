@@ -22,6 +22,7 @@ public:
 	float zoom4_0x;
 
 	HotKey Htoggle;
+	HotKey Huse;
 	HotKey Hzoom1_5x;
 	HotKey Hzoom2_0x;
 	HotKey Hzoom3_0x;

@@ -9,28 +9,9 @@
 
 using namespace std;
 
-int main() {
-    // Установка русской локали
-    setlocale(LC_ALL, "Russian");
-    // Чтобы консоль поддерживала UTF-8
-    SetConsoleCP(65001);
-    SetConsoleOutputCP(65001);
 
-	Config config;
 
-	if (!config.Load("config.json")) {
-		cout << "Не удалось загрузить конфигурационный файл!" << endl;
-		return 1;
-	}
-    cout << "config.zoom2_0x: " << config.zoom2_0x << endl;
-	config.zoom2_0x = 2.5f; // Пример изменения значения
-    config.Hexit.keys.push_back(33);
-	config.Save("config.json"); // Сохраняем изменения обратно в файл
-
-	return 0;
-}
-
-int main1()
+int main()
 {
     // Установка русской локали
     setlocale(LC_ALL, "Russian");
@@ -39,16 +20,18 @@ int main1()
     SetConsoleOutputCP(65001);
 
 
+    Config config;
+
+    if (!config.Load("config.json")) {
+        cout << "Не удалось загрузить конфигурационный файл!" << endl;
+        return 1;
+    }
 
 
-
-    float zoom = 2.0f;
+    float zoom = config.zoom2_0x;
     int screenWidth = GetSystemMetrics(SM_CXSCREEN);
     int screenHeight = GetSystemMetrics(SM_CYSCREEN);
 
-    
-    //float offsetX = screenWidth / 2.0f - (screenWidth / 2.0f) / zoom;
-    //float offsetY = screenHeight / 2.0f - (screenHeight / 2.0f) / zoom;
 
     bool scope_on = false;
     MagInitialize(); // инициализация библиотеки
@@ -63,7 +46,7 @@ int main1()
         //}
 
         // При Caps lock меняем вкл/выкл прицел
-        if (GetAsyncKeyState(VK_CAPITAL)) {
+        if (GetAsyncKeyState(config.Htoggle.keys[0])) {
             if (scope_on)  cout << "Прицел (OFF) выключен!\n"; 
             else           cout << "Прицел (ON)  включен!\n";
             scope_on = !scope_on; 
@@ -71,10 +54,10 @@ int main1()
         }
 
         // Смена режимов прицеливания
-        if      (GetAsyncKeyState(VK_F5)) { zoom = 1.5f; cout << "zoom = 1.5\n";}
-        else if (GetAsyncKeyState(VK_F6)) { zoom = 2.0f; cout << "zoom = 2.0\n";}
-        else if (GetAsyncKeyState(VK_F7)) { zoom = 3.0f; cout << "zoom = 3.0\n";}
-        else if (GetAsyncKeyState(VK_F8)) { zoom = 4.0f; cout << "zoom = 4.0\n"; }
+        if      (GetAsyncKeyState(VK_F5)) { zoom = config.zoom1_5x; cout << "zoom = 1.5\n";}
+        else if (GetAsyncKeyState(VK_F6)) { zoom = config.zoom2_0x; cout << "zoom = 2.0\n";}
+        else if (GetAsyncKeyState(VK_F7)) { zoom = config.zoom3_0x; cout << "zoom = 3.0\n";}
+        else if (GetAsyncKeyState(VK_F8)) { zoom = config.zoom4_0x; cout << "zoom = 4.0\n"; }
         Sleep(100);
 
         // Координаты центра
@@ -82,7 +65,7 @@ int main1()
         float offsetY = (screenHeight - screenHeight / zoom) / 2.0f;
 
         // Основное условие для увеличения окна (Зажата правая кнопка мыши и включён прицел)
-        if ((GetAsyncKeyState(VK_RBUTTON) & 0x8000) && scope_on) {
+        if ((GetAsyncKeyState(config.Huse.keys[0]) & 0x8000) && scope_on) {
             MagSetFullscreenTransform(zoom, offsetX, offsetY); // увеличиваем масштаб
         }
         else {
